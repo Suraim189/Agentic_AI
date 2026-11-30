@@ -1,0 +1,372 @@
+============================================================
+1. WHAT IS RAG?
+============================================================
+
+Retrieval-Augmented Generation, commonly called RAG, is an AI technique that gives a Large Language Model (LLM) relevant information from an external knowledge source before the model generates an answer.
+
+A normal LLM usually answers using patterns and information learned during training. A RAG system first searches a collection of documents for information related to the user's question. It then provides the most relevant results to the LLM as context.
+
+Example:
+A student asks, "What is the refund policy of ABC Learning Center?"
+The RAG system searches the center's policy documents, retrieves the refund section, and gives that information to the LLM. The LLM then writes a clear answer based on the retrieved policy.
+
+RAG is useful when answers must be based on specific, private, frequently updated, or organization-specific documents.
+
+============================================================
+2. WHY IS RAG USED?
+============================================================
+
+RAG can help solve several problems:
+
+- A general LLM may not know the latest information.
+- An LLM may not have access to a company's private documents.
+- An LLM can sometimes produce a confident answer that is incorrect. This is called a hallucination.
+- Updating a model by retraining it can be expensive and time-consuming.
+- Users may need answers that are supported by particular documents.
+
+RAG allows an application to retrieve updated information without retraining the LLM every time a document changes.
+
+Important note:
+RAG can reduce the chance of hallucinations, but it cannot guarantee that every answer will be correct. The quality of the retrieved documents and the model's use of that information both matter.
+
+============================================================
+3. HOW DOES A RAG SYSTEM WORK?
+============================================================
+
+A typical RAG system has two main stages: indexing and question answering.
+
+A. INDEXING STAGE
+
+Step 1 — Collect documents:
+The system receives source material such as TXT files, PDFs, Word documents, website pages, or FAQs.
+
+Step 2 — Extract text:
+Text is extracted from the documents. Unnecessary formatting may be removed.
+
+Step 3 — Chunking:
+Long documents are divided into smaller pieces called chunks. Each chunk contains a manageable amount of information.
+
+Step 4 — Create embeddings:
+An embedding model converts each text chunk into a numerical vector. The vector represents semantic information about the text.
+
+Step 5 — Store vectors:
+The vectors, along with their original text and useful metadata, are stored in a vector database or another searchable index.
+
+B. QUESTION-ANSWERING STAGE
+
+Step 1 — Receive a question:
+The user submits a question in natural language.
+
+Step 2 — Embed the question:
+The embedding model converts the question into a vector using a compatible embedding space.
+
+Step 3 — Retrieve relevant chunks:
+The system searches the vector database for chunks that are semantically similar to the question. It may also use keyword search or metadata filters.
+
+Step 4 — Build the context:
+The most relevant retrieved chunks are placed into a context section.
+
+Step 5 — Generate an answer:
+The LLM receives the user's question and the retrieved context. It generates an answer using that information.
+
+Step 6 — Return the answer:
+The application displays the answer. A well-designed system can also show the source document or citation used.
+
+============================================================
+4. IMPORTANT RAG COMPONENTS
+============================================================
+
+1. Documents:
+Documents are the original information sources used by the RAG system. Examples include manuals, notes, policies, reports, and FAQs.
+
+2. Chunking:
+Chunking means splitting a large document into smaller text sections. Good chunking helps the retriever find focused and useful information.
+
+3. Embeddings:
+Embeddings are numerical representations of text. Texts with related meanings often have vectors that are close to each other in the embedding space.
+
+4. Embedding model:
+An embedding model converts text into vectors. The same compatible model should generally be used for document chunks and user questions.
+
+5. Vector database:
+A vector database stores embeddings and supports similarity search. Examples include FAISS, Chroma, Pinecone, and Weaviate.
+
+6. Retriever:
+The retriever searches the indexed information and selects chunks that may answer the user's question.
+
+7. Large Language Model:
+The LLM reads the question and retrieved context, then produces a natural-language response.
+
+8. Prompt:
+The prompt gives the LLM instructions about how to use the retrieved context. For example, it can instruct the model to answer only from the supplied sources and say when the answer is not available.
+
+9. Metadata:
+Metadata is additional information stored with a document or chunk. Examples include file name, page number, topic, author, and date.
+
+============================================================
+5. WHAT IS CHUNKING?
+============================================================
+
+Chunking is the process of dividing a large document into smaller sections before creating embeddings.
+
+Why is chunking important?
+
+- It makes large documents easier to search.
+- It helps retrieve focused pieces of information.
+- It prevents irrelevant sections from being added to the LLM's context.
+- It helps control the amount of information sent to the model.
+
+Example:
+
+Original paragraph:
+"ABC Learning Center offers Python, Web Development, and Database courses. Each course lasts eight weeks. Students receive a certificate after completing the final assessment."
+
+Possible chunks:
+
+Chunk 1:
+"ABC Learning Center offers Python, Web Development, and Database courses."
+
+Chunk 2:
+"Each course lasts eight weeks. Students receive a certificate after completing the final assessment."
+
+Chunk size:
+The amount of text placed in one chunk. It may be measured in characters, words, or tokens.
+
+Chunk overlap:
+A small amount of text repeated between neighboring chunks. Overlap can help preserve context when an important sentence is split near a chunk boundary.
+
+There is no single perfect chunk size for every project. The best choice depends on the document type, the embedding model, and the questions users are expected to ask.
+
+============================================================
+6. WHAT ARE TEXT EMBEDDINGS?
+============================================================
+
+A text embedding is a list of numbers generated from text by an embedding model.
+
+Example concept:
+
+Text A: "A cat is sleeping on the sofa."
+Text B: "A kitten is resting on a couch."
+Text C: "The database server needs maintenance."
+
+The embeddings for Text A and Text B may be closer because their meanings are related. Text C is about a different topic and may be farther away.
+
+Embeddings help a RAG system search by meaning instead of depending only on exact word matches.
+
+An embedding is not a complete explanation of a sentence. It is a numerical representation designed to support tasks such as semantic search and similarity comparison.
+
+============================================================
+7. WHAT IS A VECTOR DATABASE?
+============================================================
+
+A vector database stores vectors and makes it possible to search for vectors that are similar to a query vector.
+
+In a RAG application, it commonly stores:
+- The embedding vector.
+- The original text chunk.
+- Metadata such as source file and page number.
+
+When a user asks a question, the system searches for vectors close to the question embedding and retrieves the associated text chunks.
+
+Examples of vector search tools and databases:
+- FAISS: A library for efficient similarity search.
+- Chroma: A database commonly used in AI and RAG prototypes.
+- Pinecone: A managed vector database service.
+- Weaviate: A vector database with search capabilities.
+
+These tools have different features, deployment options, and pricing models.
+
+============================================================
+8. WHAT IS RETRIEVAL?
+============================================================
+
+Retrieval is the process of finding useful information from a document collection.
+
+A retriever may use:
+- Semantic search: Finds text with a similar meaning.
+- Keyword search: Finds text containing matching words.
+- Hybrid search: Combines semantic and keyword search.
+- Metadata filtering: Limits results by properties such as file, date, or category.
+
+Top-k:
+The number of results selected by the retriever. If top-k is 3, the system attempts to retrieve the three most relevant chunks.
+
+A higher top-k value can provide more context, but it may also add irrelevant information. A lower value can make context focused, but it may miss useful details.
+
+============================================================
+9. WHAT IS A HALLUCINATION?
+============================================================
+
+An AI hallucination occurs when a model produces information that sounds believable but is false, unsupported, or not present in the available sources.
+
+Example:
+A document says, "The library closes at 5:00 PM."
+A model incorrectly answers, "The library closes at 7:00 PM."
+
+RAG can reduce this risk by providing relevant source material to the model. However, the model may still misunderstand the retrieved text or generate unsupported details.
+
+Ways to reduce hallucinations in a RAG application:
+- Use reliable and updated documents.
+- Improve chunking and retrieval quality.
+- Give the LLM clear instructions to use the supplied context.
+- Ask the model to say when the answer is not found.
+- Display citations or source references.
+- Test the system with questions whose answers are known.
+
+============================================================
+10. RAG VS. FINE-TUNING
+============================================================
+
+RAG:
+- Retrieves information from external documents when a question is asked.
+- Is useful for changing knowledge, private documents, and source-based answers.
+- Usually does not require changing the LLM's model weights.
+- Depends on the quality of indexing and retrieval.
+
+Fine-tuning:
+- Further trains a model on examples so its behavior, style, or task performance can be adapted.
+- Can help teach a model a desired response format or specialized task behavior.
+- Changes the model's weights.
+- Is not automatically a replacement for retrieving frequently updated facts.
+
+A project may use RAG, fine-tuning, or both, depending on its requirements.
+
+============================================================
+11. COMMON USE CASES OF RAG
+============================================================
+
+1. University assistant:
+Students ask questions about course outlines, class schedules, and university policies.
+
+2. Customer support:
+Customers ask about product features, return policies, delivery information, and troubleshooting guides.
+
+3. Company knowledge assistant:
+Employees search internal documents, HR policies, technical guides, and project notes.
+
+4. Healthcare information assistant:
+A system can search approved medical information documents and provide source-based general information. It should not replace qualified medical professionals.
+
+5. Legal document search:
+A system can retrieve relevant sections from contracts or legal documents. Important legal decisions still require qualified legal review.
+
+6. Technical documentation assistant:
+Developers ask questions about software documentation, setup instructions, and API guides.
+
+============================================================
+12. LIMITATIONS AND CHALLENGES
+============================================================
+
+RAG systems can face the following challenges:
+
+- Poor documents can produce poor answers.
+- Incorrect text extraction can damage the source content.
+- Bad chunk boundaries can separate related information.
+- Weak embeddings can retrieve unrelated chunks.
+- A retriever may fail to find the correct section.
+- Too much context can confuse or distract the LLM.
+- Similarity scores do not prove that a result is factually correct.
+- Private documents require appropriate access controls.
+- Documents should be updated and re-indexed when their content changes.
+- RAG applications need testing, monitoring, and evaluation.
+
+RAG is a complete workflow, not just a vector database connected to an LLM.
+
+============================================================
+13. EXAMPLE: UNIVERSITY POLICY KNOWLEDGE
+============================================================
+
+University Name: North Valley Learning Institute
+
+Library Policy:
+The library is open from Monday to Friday, 8:00 AM to 5:00 PM. It is closed on Sundays. Students must present their institute ID card to borrow books.
+
+Book Borrowing:
+A student may borrow up to three books at one time. The standard borrowing period is fourteen days. Students should return books on or before the due date.
+
+Course Registration:
+Students can register for courses through the student portal. Registration closes seven calendar days before the semester begins.
+
+IT Support:
+The IT support desk operates from Monday to Friday, 9:00 AM to 4:00 PM. Students can report login problems, Wi-Fi issues, and portal errors.
+
+Certificate Policy:
+Students receive a course completion certificate after attending the required classes and passing the final assessment.
+
+============================================================
+14. SAMPLE QUESTIONS FOR TESTING A RAG SYSTEM
+============================================================
+
+Question: What time does the library close?
+Expected answer: The library closes at 5:00 PM from Monday to Friday.
+
+Question: How many books can a student borrow?
+Expected answer: A student can borrow up to three books at one time.
+
+Question: What is the standard book borrowing period?
+Expected answer: Fourteen days.
+
+Question: When does course registration close?
+Expected answer: Seven calendar days before the semester begins.
+
+Question: What time does the IT support desk open?
+Expected answer: It opens at 9:00 AM from Monday to Friday.
+
+Question: Does the document mention a library opening time on Saturday?
+Expected answer: The document does not provide Saturday library hours. The system should not guess.
+
+Question: What is the password of the student portal?
+Expected answer: The document does not contain this information.
+
+============================================================
+15. BEST PRACTICES
+============================================================
+
+- Start with clean, trustworthy documents.
+- Keep each chunk focused on one topic where possible.
+- Store source information and metadata with each chunk.
+- Choose chunk size and overlap through testing.
+- Use an appropriate embedding model.
+- Evaluate retrieval separately from answer generation.
+- Tell the LLM not to invent missing facts.
+- Provide source citations when possible.
+- Protect confidential information with access controls.
+- Re-index documents when their content changes.
+- Test normal questions, difficult questions, and questions with no answer in the documents.
+
+============================================================
+16. QUICK GLOSSARY
+============================================================
+
+RAG: Retrieval-Augmented Generation; retrieves external information before an LLM generates an answer.
+
+LLM: Large Language Model; an AI model that understands and generates text.
+
+Chunk: A smaller section created from a larger document.
+
+Chunking: Dividing documents into smaller text sections.
+
+Embedding: A numerical representation of text.
+
+Embedding Model: A model that converts text into embeddings.
+
+Vector: A numerical list representing information in an embedding space.
+
+Vector Database: A system used to store and search vectors.
+
+Retriever: A component that finds relevant information.
+
+Context: Information supplied to the LLM to help answer a question.
+
+Hallucination: An answer that sounds convincing but is false or unsupported.
+
+Metadata: Additional information about a document or chunk.
+
+Top-k: The number of retrieved results selected for use.
+
+Semantic Search: Search based on meaning rather than exact keyword matches.
+
+Hybrid Search: A combination of keyword and semantic search.
+
+Fine-tuning: Additional model training to adapt its behavior or task performance.
+
