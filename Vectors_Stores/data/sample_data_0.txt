@@ -1,0 +1,11 @@
+
+    Machine Learning Fundamentals
+
+    Machine Learning is a method of data analysis that automates analytical model building.
+    It uses algorithms to learn from data and make predictions or decisions without being explicitly programmed.
+    It is widely used in various applications such as image recognition, natural language processing, and recommendation systems.
+    Supervised learning, unsupervised learning, and reinforcement learning are the main types of machine learning.
+    Supervised learning involves training a model on labeled data, while unsupervised learning finds hidden patterns in unlabeled data.
+    Unsupervised learning is often used for clustering and dimensionality reduction tasks.
+    Reinforcement learning is a type of machine learning where an agent learns to make decisions by taking actions in an environment to maximize cumulative reward.
+    
